@@ -1,0 +1,19 @@
+[Unit]
+Description=RTSP HDMI streamer (%i)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+
+WorkingDirectory=/opt/rtsp-hdmi
+EnvironmentFile=-/etc/rtsp-hdmi/%i.env
+ExecStart=/opt/rtsp-hdmi/.venv/bin/python /opt/rtsp-hdmi/src/rtsp_hdmi.py --instance %i
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

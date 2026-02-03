@@ -1,0 +1,47 @@
+[rtsp]
+url = rtsp://username:password@192.168.0.10:554/stream1
+transport = tcp
+latency_ms = 200
+codec = h264
+decoder = auto
+
+[output]
+enabled = true
+sink = autovideosink sync=false
+converter = videoconvert
+
+[hotkeys]
+# Two options, comma-separated (used by rtsp_hdmi_ctl.py).
+codec = h264,h265
+# For H.265 streams, change to v4l2h265dec or avdec_h265.
+decoder = auto,v4l2h264dec
+sink = autovideosink sync=false, kmssink sync=false
+converter = videoconvert, none
+
+[record]
+enabled = false
+# When motion_only is true, segments without motion are deleted after creation.
+motion_only = false
+directory = ./recordings
+camera_name = cam1
+container = mp4
+# copy | nvh264enc ... | nvh265enc ... | vaapih264enc ... | vaapih265enc ... | x264enc ... | x265enc ...
+encoder = copy
+encoder_converter = videoconvert
+# Output codec when re-encoding (h264 or h265). Leave empty to match input.
+codec =
+max_size_mb = 100
+min_free_gb = 5
+cleanup_interval_sec = 60
+cleanup_min_age_sec = 60
+motion_fps = 1
+motion_scale = 64x36
+motion_threshold = 12
+motion_min_frames = 2
+motion_scan_limit = 5
+motion_min_age_sec = 5
+
+[runtime]
+restart_delay_sec = 5
+restart_backoff_max_sec = 60
+stable_reset_sec = 60

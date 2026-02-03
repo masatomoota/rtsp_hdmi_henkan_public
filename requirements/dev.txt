@@ -1,0 +1,2 @@
+-r base.txt
+# Dev-only dependencies (add tools like pytest/ruff here if needed).

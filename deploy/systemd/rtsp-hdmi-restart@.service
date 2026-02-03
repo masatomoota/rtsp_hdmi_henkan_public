@@ -1,0 +1,6 @@
+[Unit]
+Description=Restart rtsp-hdmi (%i)
+
+[Service]
+Type=oneshot
+ExecStart=/bin/systemctl restart rtsp-hdmi@%i.service
